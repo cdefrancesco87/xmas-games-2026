@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Natale Arcade: tre giochi di Natale gratis in pixel art</title>
+    <meta
+      name="description"
+      content="Tre giochi di Natale gratis in pixel art, da giocare nel browser: difendi il Natale dai Krampus, corri in slitta a caccia di regali e incastra i pacchi nella fabbrica."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#070b1c" />
+    <meta name="google-site-verification" content="aUS5fWpyE1RUG0T6Y4Jb88830bpq6cm7WlORSqfafxQ" />
+    <link rel="canonical" href="https://cdefrancesco87.github.io/xmas-games-2026/" />
+    <link rel="alternate" hreflang="it" href="https://cdefrancesco87.github.io/xmas-games-2026/" />
+    <link rel="alternate" hreflang="en" href="https://cdefrancesco87.github.io/xmas-games-2026/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://cdefrancesco87.github.io/xmas-games-2026/en/" />
+    <link rel="icon" type="image/png" sizes="96x96" href="images/icon-96.png" />
+    <link rel="apple-touch-icon" href="images/icon-180.png" />
+
+    <!-- Anteprima quando il link viene condiviso -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content="Natale Arcade" />
+    <meta property="og:title" content="Natale Arcade: tre giochi di Natale gratis" />
+    <meta
+      property="og:description"
+      content="Tre giochi di Natale gratis in pixel art, da giocare nel browser: difendi il Natale dai Krampus, corri in slitta a caccia di regali e incastra i pacchi nella fabbrica."
+    />
+    <meta property="og:url" content="https://cdefrancesco87.github.io/xmas-games-2026/" />
+    <meta property="og:image" content="https://cdefrancesco87.github.io/xmas-games-2026/images/preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Menu di Natale Arcade con Re Krampus, Babbo Natale sulla slitta e i pacchi da incastrare"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Natale Arcade",
+        "url": "https://cdefrancesco87.github.io/xmas-games-2026/",
+        "image": "https://cdefrancesco87.github.io/xmas-games-2026/images/preview.png",
+        "description": "Tre giochi di Natale gratis in pixel art, da giocare nel browser: difendi il Natale dai Krampus, corri in slitta a caccia di regali e incastra i pacchi nella fabbrica.",
+        "inLanguage": "it",
+        "genre": ["Arcade", "Sparatutto", "Corsa", "Rompicapo"],
+        "gamePlatform": "Browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "playMode": "SinglePlayer",
+        "isAccessibleForFree": true,
+        "author": { "@type": "Person", "name": "Claudio De Francesco", "url": "https://cdefrancesco87.github.io" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    </script>
+
+    <meta
+      name="claude:search"
+      content="Sala giochi natalizia in pixel art con tre giochi da scegliere: uno sparatutto con Babbo Natale contro i Krampus, una corsa a tre corsie in slitta attraverso cinque stage e un puzzle di pacchi che cadono. Si gioca con tastiera o tocco."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header id="top">
+      <button id="btn-menu">☰ Menu</button>
+      <button id="btn-language" aria-label="Lingua: italiano o inglese">
+        <span data-language="it">IT</span>
+        <span data-language="en">EN</span>
+      </button>
+      <button id="btn-pause" aria-label="Pausa">❚❚</button>
+      <button id="btn-music" aria-label="Musica sì o no">♫</button>
+    </header>
+
+    <main id="stage">
+      <!-- Il gioco è disegnato su una tela: questo testo lo descrive a lettori di schermo e motori di ricerca -->
+      <div class="visually-hidden" lang="it">
+        <h1>Natale Arcade, tre giochi di Natale gratis in pixel art</h1>
+        <p>Si gioca nel browser, da computer o da telefono, senza installare nulla e senza registrarsi.</p>
+        <h2>La Notte dei Krampus</h2>
+        <p>
+          Sparatutto a ondate: Babbo Natale lancia regali contro le schiere di Krampus e affronta cinque boss: Krampino,
+          Krampus della Gerla, Krampus Catenaro, Gatto di Yule e Re Krampus.
+        </p>
+        <h2>Caccia ai Regali</h2>
+        <p>
+          Corsa in slitta su tre corsie, dal villaggio al bosco gelato fino al covo dei Krampus: salta, abbassati e
+          raccogli più regali che puoi.
+        </p>
+        <h2>La Fabbrica dei Regali</h2>
+        <p>Rompicapo a incastro: riempi le righe di pacchi e ottieni un giocattolo nuovo a ogni livello.</p>
+      </div>
+      <canvas id="screen" width="960" height="1200"></canvas>
+      <a id="credits" href="https://cdefrancesco87.github.io" target="_blank" rel="author noopener">
+        <span id="credits-by">Creato da</span> <strong>Claudio De Francesco</strong> · cdefrancesco87.github.io
+      </a>
+    </main>
+
+    <nav id="pad" aria-label="Comandi di gioco">
+      <button id="pad-left" data-key="l" aria-label="Sinistra">◀</button>
+      <button id="pad-up" data-key="u" aria-label="Su o ruota">▲</button>
+      <button id="pad-down" data-key="d" aria-label="Giù">▼</button>
+      <button id="pad-right" data-key="r" aria-label="Destra">▶</button>
+      <button id="pad-bomb" data-key="b" aria-label="Bomba">💣</button>
+      <button id="pad-action" data-key="f" aria-label="Azione">🎁</button>
+    </nav>
+
+    <!-- Base -->
+    <script src="js/core/screen.js"></script>
+    <script src="js/core/pixel-art.js"></script>
+    <script src="js/art/hand-pixels.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/i18n.js"></script>
+    <script src="js/core/audio.js"></script>
+    <!-- Musica -->
+    <script src="js/music/songs.js"></script>
+    <script src="js/music/player.js"></script>
+    <!-- Disegni -->
+    <script src="js/art/santa.js"></script>
+    <script src="js/art/gifts.js"></script>
+    <script src="js/art/blocks.js"></script>
+    <script src="js/art/elves.js"></script>
+    <script src="js/art/demons.js"></script>
+    <script src="js/art/bosses.js"></script>
+    <script src="js/art/backgrounds.js"></script>
+    <!-- Giochi -->
+    <script src="js/games/krampus/state.js"></script>
+    <script src="js/games/krampus/enemies.js"></script>
+    <script src="js/games/krampus/bosses.js"></script>
+    <script src="js/games/krampus/powerups.js"></script>
+    <script src="js/games/krampus/combo.js"></script>
+    <script src="js/games/krampus/interlude.js"></script>
+    <script src="js/games/krampus/update.js"></script>
+    <script src="js/games/krampus/render.js"></script>
+    <script src="js/games/krampus/tutorial.js"></script>
+    <script src="js/games/runner/props.js"></script>
+    <script src="js/games/runner/stages.js"></script>
+    <script src="js/games/runner/road.js"></script>
+    <script src="js/games/runner/logic.js"></script>
+    <script src="js/games/runner/render.js"></script>
+    <script src="js/games/runner/tutorial.js"></script>
+    <script src="js/games/factory/toys.js"></script>
+    <script src="js/games/factory/bench.js"></script>
+    <script src="js/games/factory/machine.js"></script>
+    <script src="js/games/factory/scene.js"></script>
+    <script src="js/games/factory/logic.js"></script>
+    <script src="js/games/factory/render.js"></script>
+    <script src="js/games/factory/tutorial.js"></script>
+    <!-- Interfaccia e avvio -->
+    <script src="js/ui/screens.js"></script>
+    <script src="js/ui/summary.js"></script>
+    <script src="js/ui/menu.js"></script>
+    <script src="js/ui/tutorial.js"></script>
+    <script src="js/ui/share-card.js"></script>
+    <script src="js/ui/share.js"></script>
+    <script src="js/ui/update.js"></script>
+    <script src="js/ui/input.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

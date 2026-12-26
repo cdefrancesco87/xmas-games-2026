@@ -1,0 +1,16 @@
+{
+  "name": "xmas-games-2026",
+  "private": true,
+  "description": "Tools for checking the games: the site itself has no dependencies",
+  "scripts": {
+    "lint": "node tools/lint.mjs",
+    "format": "node tools/lint.mjs --fix",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "prettier": "3.10.3"
+  }
+}
